@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Abrir Navegador",
+      "type": "shell",
+      "command": "xdg-open http://127.0.0.1:8000",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Dashboard (uvicorn + browser)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "source .venv/bin/activate && uvicorn app.main:app --reload & SERVER_PID=$!; sleep 2; xdg-open http://127.0.0.1:8000; wait $SERVER_PID"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
